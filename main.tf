@@ -9,5 +9,13 @@ resource "aws_ec2_transit_gateway_connect_peer" "ec2_transit_gateway_connect_pee
   tags                          = each.value.tags
   tags_all                      = each.value.tags_all
   transit_gateway_address       = each.value.transit_gateway_address
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
